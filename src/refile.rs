@@ -18,7 +18,6 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
 
     let mut matches_from_all_files: Vec<(String, Vec<usize>)> = vec![];
 
-    // PERF: consider to find a way to parallelize therse expensive io bound operations
     for file in files_to_search {
         let file_contents = match File::open(format!("{}{}", cfg.org_directory, &file)) {
             Ok(contents) => contents,
@@ -52,6 +51,11 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
         }
     }
 
+    if matches_from_all_files.is_empty() {
+        eprintln!("No results for pattern \"{}\"!", pattern_to_search);
+        exit(1)
+    }
+
     let mut org_trees: Vec<Orgtree> = vec![];
 
     for entry in matches_from_all_files {
@@ -65,11 +69,6 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
             crate::orgtree::get_lines(&cfg, &mut ot);
             org_trees.push(ot);
         }
-    }
-
-    if org_trees.is_empty() {
-        eprintln!("No matches found for pattern \"{}\"!", args.pattern);
-        exit(1)
     }
 
     // BUILD THE BUFFER
