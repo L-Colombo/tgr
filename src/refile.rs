@@ -38,9 +38,9 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
 
         let mut matches: Vec<usize> = vec![];
 
-        let _ = Searcher::new().search_reader(
-            &matcher,
-            fname,
+        let _ = Searcher::new().search_file(
+            matcher,
+            &fname,
             UTF8(|linenr, _| {
                 matches.push(linenr as usize);
                 Ok(true)
