@@ -8,14 +8,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tgr";
-  version = "0.2.7";
+  version = "0.3.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "L-Colombo";
     repo = "tgr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4oJDtfOYjSUxj2dAUXdGzhMYckhkxpsJNWZS0AlrUz4=";
+    hash = "sha256-JTXj/CSKGQxETjOHiuf+UjKAwgiKwyEk0fWrKKuhke8=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion etc/shell_comp/{_tgr,tgr.bash}
   '';
 
-  cargoHash = "sha256-1vqYCV31rPfqAkjy8yXMm6hevuayJOsc61D98TOL6Sk=";
+  cargoHash = "sha256-z1wr+Z1eVsa0ToIx+fzcA9QQHV4B6qqtVwQQ/LXM6Ds=";
 
   passthru.updateScript = nix-update-script { };
 
