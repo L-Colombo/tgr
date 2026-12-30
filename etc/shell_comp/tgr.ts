@@ -106,10 +106,6 @@ const completion: Fig.Spec = {
           description: "Print the contents to stdout instead of pager",
         },
         {
-          name: ["-s", "--strict"],
-          description: "Match the pattern strictly or loosely",
-        },
-        {
           name: ["-h", "--help"],
           description: "Print help",
         },

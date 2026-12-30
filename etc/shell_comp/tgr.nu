@@ -29,7 +29,6 @@ module completions {
     pattern: string           # Pattern to find Org trees to refile
     --no-pager(-n)            # Print the contents to stdout instead of pager
     output_file?: string      # Name of the output file. If not given, output is paged or printed to the standard output
-    --strict(-s)              # Match the pattern strictly or loosely
     --include(-i): string     # Override config by including files that match <PATTERN>
     --exclude(-e): string     # Override config by excluding files that match <PATTERN>
     --help(-h)                # Print help

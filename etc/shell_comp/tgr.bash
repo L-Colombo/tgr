@@ -277,7 +277,7 @@ _tgr() {
             return 0
             ;;
         tgr__refile)
-            opts="-n -s -i -e -h --no-pager --strict --include --exclude --help <PATTERN> [OUTPUT FILE]"
+            opts="-n -i -e -h --no-pager --include --exclude --help <PATTERN> [OUTPUT FILE]"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0

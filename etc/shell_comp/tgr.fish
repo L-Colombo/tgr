@@ -44,7 +44,6 @@ complete -c tgr -n "__fish_tgr_using_subcommand locate" -s h -l help -d 'Print h
 complete -c tgr -n "__fish_tgr_using_subcommand refile" -s i -l include -d 'Override config by including files that match <PATTERN>' -r
 complete -c tgr -n "__fish_tgr_using_subcommand refile" -s e -l exclude -d 'Override config by excluding files that match <PATTERN>' -r
 complete -c tgr -n "__fish_tgr_using_subcommand refile" -s n -l no-pager -d 'Print the contents to stdout instead of pager'
-complete -c tgr -n "__fish_tgr_using_subcommand refile" -s s -l strict -d 'Match the pattern strictly or loosely'
 complete -c tgr -n "__fish_tgr_using_subcommand refile" -s h -l help -d 'Print help'
 complete -c tgr -n "__fish_tgr_using_subcommand search" -s f -l file -d 'File where to search for tags' -r -F
 complete -c tgr -n "__fish_tgr_using_subcommand search" -s i -l include -d 'Override config by including files that match <PATTERN>' -r

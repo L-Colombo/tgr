@@ -62,8 +62,6 @@ _arguments "${_arguments_options[@]}" : \
 '--exclude=[Override config by excluding files that match <PATTERN>]:EXCLUDE:_default' \
 '-n[Print the contents to stdout instead of pager]' \
 '--no-pager[Print the contents to stdout instead of pager]' \
-'-s[Match the pattern strictly or loosely]' \
-'--strict[Match the pattern strictly or loosely]' \
 '-h[Print help]' \
 '--help[Print help]' \
 ':pattern -- Pattern to find Org trees to refile:_default' \

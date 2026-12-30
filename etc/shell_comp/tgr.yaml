@@ -39,7 +39,6 @@ commands:
     -h, --help: Print help
     -i, --include=: Override config by including files that match <PATTERN>
     -n, --no-pager: Print the contents to stdout instead of pager
-    -s, --strict: Match the pattern strictly or loosely
 - name: search
   aliases:
   - s
