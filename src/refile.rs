@@ -72,6 +72,7 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
         exit(1)
     }
 
+    // BUILD THE BUFFER
     let mut str_buf = string_builder::Builder::default();
     let mut current_headline = org_trees[0].file_name.clone();
 
@@ -80,6 +81,7 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
     str_buf.append("\n");
 
     for org_tree in org_trees {
+        // Create the headline
         if org_tree.file_name != current_headline {
             current_headline = org_tree.file_name.clone();
             str_buf.append("* ");
@@ -87,10 +89,8 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
             str_buf.append("\n");
         }
 
-        for line in org_tree.lines {
-            str_buf.append(line);
-            str_buf.append("\n");
-        }
+        // Append the remaining lines
+        str_buf.append(org_tree.lines.join("\n"));
     }
 
     match str_buf.string() {
