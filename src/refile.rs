@@ -1,17 +1,43 @@
-use crate::{cli::RefileArgs, config::Userconfig, orgtree::Orgtree};
+use crate::{cli::RefileArgs, config::Userconfig, io::get_all_tags, orgtree::Orgtree};
 use grep::{
+    matcher::Matcher,
     regex::RegexMatcher,
     searcher::{Searcher, sinks::UTF8},
 };
+use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 use std::{fs::File, process::exit};
 
 /// This function returns the refiled files in form of a string.
 /// The `write_refiled_file` in the `io` module will then take care of writing it to a file.
 pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
-    let pattern_to_search = match args.strict {
-        false => format!(r":\w*{}\w*:", args.pattern),
-        true => format!(r":{}:", args.pattern),
+    let tags: Vec<String> = match get_all_tags(&mut cfg) {
+        None => {
+            eprintln!("Could not get any tags");
+            exit(1)
+        }
+        Some(tags) => {
+            let pattern: RegexMatcher = match RegexMatcher::new(&args.pattern) {
+                Ok(matcher) => matcher,
+                Err(_) => {
+                    eprintln!("The provided pattern is possibly malformed");
+                    exit(1)
+                }
+            };
+
+            tags.par_iter()
+                .filter(|tag| match pattern.is_match(tag.as_bytes()) {
+                    Ok(match_result) => match_result,
+                    Err(e) => {
+                        eprintln!("{e}");
+                        exit(1)
+                    }
+                })
+                .map(|tag| tag.to_owned())
+                .collect()
+        }
     };
+
+    let pattern_to_search = format!(":({}):", tags.join("|"));
 
     let files_to_search: Vec<String> =
         cfg.get_files_to_search(args.include.clone(), args.exclude.clone());
@@ -89,7 +115,11 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
         }
 
         // Append the remaining lines
-        str_buf.append(org_tree.lines.join("\n"));
+        // str_buf.append(org_tree.lines.join("\n"));
+        for line in org_tree.lines {
+            str_buf.append(line);
+            str_buf.append("\n");
+        }
     }
 
     match str_buf.string() {

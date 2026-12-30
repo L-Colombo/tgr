@@ -88,9 +88,6 @@ pub struct RefileArgs {
     /// Name of the output file. If not given, output is paged or printed to the standard output
     #[arg(value_name = "OUTPUT FILE")]
     pub output_file: Option<String>,
-    /// Match the pattern strictly or loosely
-    #[arg(short, long, value_name = "STRICT")]
-    pub strict: bool,
     /// Override config by including files that match <PATTERN>
     #[arg(long, short, value_name = "INCLUDE")]
     pub include: Option<String>,
