@@ -8,7 +8,7 @@ use std::{fs::File, process::exit};
 /// This function returns the refiled files in form of a string.
 /// The `write_refiled_file` in the `io` module will then take care of writing it to a file.
 pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
-    let raw_pattern = match args.strict {
+    let pattern_to_search = match args.strict {
         false => format!(r":\w*{}\w*:", args.pattern),
         true => format!(r":{}:", args.pattern),
     };
@@ -16,19 +16,19 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
     let files_to_search: Vec<String> =
         cfg.get_files_to_search(args.include.clone(), args.exclude.clone());
 
-    let mut all_matches: Vec<(String, Vec<usize>)> = vec![];
+    let mut matches_from_all_files: Vec<(String, Vec<usize>)> = vec![];
 
     // PERF: consider to find a way to parallelize therse expensive io bound operations
     for file in files_to_search {
-        let fname = match File::open(format!("{}{}", cfg.org_directory, &file)) {
-            Ok(file) => file,
+        let file_contents = match File::open(format!("{}{}", cfg.org_directory, &file)) {
+            Ok(contents) => contents,
             Err(e) => {
                 eprintln!("{e}: Could not open file named {file}");
                 exit(1)
             }
         };
 
-        let matcher = match RegexMatcher::new(&raw_pattern) {
+        let matcher = match RegexMatcher::new(&pattern_to_search) {
             Ok(matecher) => matecher,
             Err(_) => {
                 eprintln!("Your regex pattern is possibly malformed");
@@ -36,25 +36,25 @@ pub fn refile(args: &RefileArgs, mut cfg: Userconfig) -> String {
             }
         };
 
-        let mut matches: Vec<usize> = vec![];
+        let mut matching_lines: Vec<usize> = vec![];
 
         let _ = Searcher::new().search_file(
             matcher,
-            &fname,
+            &file_contents,
             UTF8(|linenr, _| {
-                matches.push(linenr as usize);
+                matching_lines.push(linenr as usize);
                 Ok(true)
             }),
         );
 
-        if !matches.is_empty() {
-            all_matches.push((file, matches));
+        if !matching_lines.is_empty() {
+            matches_from_all_files.push((file, matching_lines));
         }
     }
 
     let mut org_trees: Vec<Orgtree> = vec![];
 
-    for entry in all_matches {
+    for entry in matches_from_all_files {
         for line_nr in entry.1 {
             let mut ot = Orgtree {
                 file_name: entry.0.clone(),
